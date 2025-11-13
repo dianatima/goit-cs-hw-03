@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    container_name: hw2_app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_NAME=hw02
+      - DB_USER=postgres
+      - DB_PASSWORD=567234
+
+  db:
+    image: postgres:14
+    container_name: hw2_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 567234
+      POSTGRES_DB: hw02
+    ports:
+      - "5432:5432"
